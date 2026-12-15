@@ -8,7 +8,7 @@ class Scanner implements Serializable {
     Scanner(def steps, String trivyImage = 'aquasec/trivy:latest') {
         this.steps = steps 
         this.trivyImage = trivyImage
-        this.dindArgs = "--network=host -u root -v /var/run/docker.sock:/var/run/docker.sock"
+        this.dindArgs = "--entrypoint="" --network=host -u root -v /var/run/docker.sock:/var/run/docker.sock"
     }
 
     void scanImage(String target, String configResource = 'trivy-config.yaml') {
